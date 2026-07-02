@@ -66,7 +66,8 @@ Git provides **complete history** of every change made to your codebase. No more
 # Track changes
 git add .
 git commit -m "Implement user authentication"
-git push origin main```
+git push origin main
+```bash
 
 Collaboration
 
