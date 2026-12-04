@@ -1,271 +1,97 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Isreal Consulting — Developers</title>
-<meta name="description" content="Open-source projects, tools, and code from Isreal Consulting.">
-<meta name="theme-color" content="#0f172a">
-<link rel="icon" href="https://www.icllc.cc/images/logo.png">
-<style>
-  :root {
-    --accent: #1d4ed8;
-    --accent-fg: #ffffff;
-    --accent-hover: #1e40af;
-    --accent-soft: #eff6ff;
-    --bg: #ffffff;
-    --fg: #0f172a;
-    --muted: #64748b;
-    --border: #e2e8f0;
-    --subtle: #f1f5f9;
-    --subtle-2: #f8fafc;
-    --hero-bg: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-    --radius: 10px;
-    --maxw: 72rem;
-    --gutter: clamp(1rem, 4vw, 2rem);
-    --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; }
-  body { font-family: var(--font); color: var(--fg); background: var(--bg); line-height: 1.6; }
-  a { color: var(--accent); }
-  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
-
-  /* Header */
-  header { background: var(--bg); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
-  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 72px; }
-  .brand { display: flex; align-items: center; gap: .75rem; text-decoration: none; color: var(--fg); font-weight: 700; font-size: 1.05rem; }
-  .brand img { width: 44px; height: 44px; }
-  .brand small { display: block; font-weight: 500; font-size: .75rem; color: var(--muted); letter-spacing: .02em; }
-  nav { display: flex; gap: .25rem; flex-wrap: wrap; }
-  nav a { color: var(--fg); text-decoration: none; padding: .45rem .75rem; border-radius: 6px; font-weight: 500; font-size: .95rem; }
-  nav a:hover { background: var(--subtle); }
-
-  /* Hero */
-  .hero { background: var(--hero-bg); color: #fff; text-align: center; padding: clamp(3.5rem, 9vw, 6rem) 0; }
-  .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; opacity: .8; margin: 0 0 .75rem; }
-  .hero h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; margin: 0 auto .9rem; max-width: 20ch; }
-  .hero p.lead { max-width: 46rem; margin: 0 auto 2rem; font-size: 1.1rem; color: #dbeafe; }
-  .actions { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; }
-  .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .75rem 1.25rem; border-radius: var(--radius); font-weight: 600; text-decoration: none; border: 1px solid transparent; transition: background .15s, transform .15s; }
-  .btn:hover { transform: translateY(-1px); }
-  .btn-primary { background: var(--accent); color: var(--accent-fg); }
-  .btn-primary:hover { background: var(--accent-hover); }
-  .btn-light { background: #fff; color: var(--fg); border-color: var(--border); }
-  .btn-light:hover { background: var(--subtle-2); }
-  .btn svg { width: 18px; height: 18px; }
-
-  /* Sections */
-  section.block { padding: clamp(3rem, 7vw, 4.5rem) 0; }
-  section.alt { background: var(--subtle-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-  .section-head { display: flex; align-items: end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.75rem; }
-  .section-head h2 { margin: 0; font-size: clamp(1.5rem, 3vw, 1.9rem); }
-  .section-head p { margin: .25rem 0 0; color: var(--muted); }
-
-  .grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
-  .card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 1.4rem; display: flex; flex-direction: column; gap: .5rem; transition: border-color .15s, box-shadow .15s; }
-  .card:hover { border-color: #bfdbfe; box-shadow: 0 6px 20px rgba(15, 23, 42, .06); }
-  .card .icon { width: 40px; height: 40px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; }
-  .card .icon svg { width: 20px; height: 20px; }
-  .card h3 { margin: .25rem 0 0; font-size: 1.1rem; }
-  .card h3 a { color: var(--fg); text-decoration: none; }
-  .card h3 a:hover { color: var(--accent); }
-  .card p { margin: 0; color: var(--muted); font-size: .95rem; flex: 1; }
-  .meta { display: flex; gap: 1rem; flex-wrap: wrap; font-size: .82rem; color: var(--muted); margin-top: .5rem; }
-  .meta span { display: inline-flex; align-items: center; gap: .3rem; }
-  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); display: inline-block; }
-  .tag { font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
-  .status { color: var(--muted); grid-column: 1 / -1; padding: 1rem 0; }
-
-  /* Developers */
-  html { scroll-behavior: smooth; }
-  section[id] { scroll-margin-top: 72px; }
-  .dev-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(3, 1fr); }
-  @media (max-width: 900px) { .dev-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 600px) { .dev-grid { grid-template-columns: 1fr; } }
-  .dev { align-items: flex-start; }
-  .dev .avatar { width: 56px; height: 56px; border-radius: 50%; background: var(--hero-bg); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 1.15rem; letter-spacing: .02em; }
-  .dev h3 { margin: .5rem 0 0; }
-  .dev .langs-label { font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-top: .5rem; }
-  .dev ul { margin: .1rem 0 1rem; padding-left: 1.2rem; color: var(--fg); font-size: .95rem; flex: 1; }
-  .dev ul li::marker { color: var(--accent); }
-  .dev .btn { padding: .6rem 1rem; font-size: .92rem; }
-
-  /* Footer */
-  footer { background: #0f172a; color: #cbd5e1; padding: 2.5rem 0; font-size: .92rem; }
-  footer .cols { display: flex; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; align-items: center; }
-  footer a { color: #cbd5e1; text-decoration: none; }
-  footer a:hover { color: #fff; }
-  footer .links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
-  footer .brand { color: #fff; }
-
-  @media (max-width: 640px) {
-    nav { display: none; }
-  }
-</style>
-</head>
-<body>
-
-<header>
-  <div class="wrap bar">
-    <a class="brand" href="/">
-      <img src="https://www.icllc.cc/images/logo.png" alt="Isreal Consulting logo">
-      <span>Isreal Consulting<small>Developers</small></span>
-    </a>
-    <nav aria-label="Primary">
-      <a href="#projects">Projects</a>
-      <a href="#resources">Resources</a>
-      <a href="https://www.icllc.cc/" target="_blank">Main site</a>
-      <a class="gh-link" href="https://github.com/icllcs" target="_blank">GitHub</a>
-    </nav>
+---
+layout: default
+---
+<section class="hero center">
+  <div class="wrap">
+    <p class="eyebrow">Isreal Consulting · Open source</p>
+    <h1>Code, tools, and projects from our team.</h1>
+    <p class="lead">Public repositories behind our VOIP, hosting, and custom IT work: integrations, utilities, and the pieces we think others can use too.</p>
+    <div class="actions">
+      <a class="btn btn-light" href="#developers">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Developers
+      </a>
+      <a class="btn btn-primary" href="{{ site.github_url }}" target="_blank">
+        {% include icon-github.html %}
+        View on GitHub
+      </a>
+      <a class="btn btn-light" href="#projects">Browse projects</a>
+      <a class="btn btn-light" href="https://www.icllc.cc/" target="_blank">www.icllc.cc</a>
+    </div>
   </div>
-</header>
+</section>
 
-<main>
-  <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow">Isreal Consulting · Open source</p>
-      <h1>Code, tools, and projects from our team.</h1>
-      <p class="lead">Public repositories behind our VOIP, hosting, and custom IT work: integrations, utilities, and the pieces we think others can use too.</p>
-      <div class="actions">
-        <a class="btn btn-light" href="#developers">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          Developers
-        </a>
-        <a class="btn btn-primary gh-link" href="https://github.com/icllcs" target="_blank">
-          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-          View on GitHub
-        </a>
-        <a class="btn btn-light" href="#projects">Browse projects</a>
-        <a class="btn btn-light" href="https://www.icllc.cc/" target="_blank">www.icllc.cc</a>
+<section class="block alt" id="developers">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>Our Developers</h2>
+        <p>The people behind the code.</p>
       </div>
     </div>
-  </section>
-
-  <section class="block alt" id="developers">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <h2>Our Developers</h2>
-          <p>The people behind the code.</p>
-        </div>
-      </div>
-      <div class="dev-grid" id="dev-list"></div>
-    </div>
-  </section>
-
-  <section class="block" id="projects">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <h2>Projects</h2>
-          <p>Public repositories, most recently updated first.</p>
-        </div>
-        <a class="btn btn-light gh-link" href="https://github.com/">All repositories →</a>
-      </div>
-      <div class="grid" id="repos">
-        <p class="status">Loading repositories…</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="block alt" id="resources">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <h2>Resources</h2>
-          <p>Where to go next.</p>
-        </div>
-      </div>
-      <div class="grid">
-        <div class="card">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.18 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.1 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
-          <span class="tag">Services</span>
-          <h3><a href="https://www.icllc.cc/">VOIP &amp; hosting</a></h3>
-          <p>Phone numbers, IChost email hosting, and WordPress integrations.</p>
-        </div>
-        <div class="card">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
-          <span class="tag">Custom work</span>
-          <h3><a href="https://www.icllc.cc/services/software" target="_blank">Custom development</a></h3>
-          <p>Need something built? We take on custom software and IT projects.</p>
-        </div>
-        <div class="card">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
-          <span class="tag">Help</span>
-          <h3><a href="https://www.icllc.cc/support" target="_blank">Support</a></h3>
-          <p>Questions about a project or one of our services? Reach out to the team.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap cols">
-    <a class="brand" href="https://www.icllc.cc/" target="_blank">
-      <img src="https://www.icllc.cc/images/logo.png" alt="" width="32" height="32">
-      <span>Isreal Consulting</span>
-    </a>
-    <div class="links">
-      <a href="https://www.icllc.cc/" target="_blank">www.icllc.cc</a>
-      <a class="gh-link" href="https://github.com/icllcs" target="_blank">GitHub</a>
-    </div>
-    <div>© <span id="year"></span> Isreal Consulting, LLC.  All rights reserved.</div>
-  </div>
-</footer>
-
-<script>
-  // Set this to your GitHub organization's username.
-  const ORG = "icllcs";
-
-  // Repos to hide from the Projects list (case-insensitive).
-  const EXCLUDE_REPOS = ["dev-icllc-cc-github"];
-
-  const ghUrl = "https://github.com/" + ORG;
-  document.querySelectorAll(".gh-link").forEach(a => a.href = ghUrl);
-  document.getElementById("year").textContent = new Date().getFullYear();
-
-  const langColors = { JavaScript: "#f1e05a", TypeScript: "#3178c6", PHP: "#4F5D95", Python: "#3572A5", HTML: "#e34c26", CSS: "#563d7c", Shell: "#89e051", Go: "#00ADD8", Vue: "#41b883" };
-  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  // Developers: add one entry per person.
-  const DEVELOPERS = [
-    { name: "Jacob Isreal", languages: ["HTML", "PHP", "JavaScript", "Node.js"], site: "https://j-isreal.github.devs.icllc.cc/" },
-  ];
-
-  document.getElementById("dev-list").innerHTML = DEVELOPERS.map(d => {
-    const initials = d.name.split(/\s+/).map(w => w[0]).slice(0, 2).join("").toUpperCase();
-    return `
+    <div class="dev-grid">
+      {% for d in site.data.developers %}
+      {% assign words = d.name | split: " " %}
       <div class="card dev">
-        <div class="avatar" aria-hidden="true">${esc(initials)}</div>
-        <h3>${esc(d.name)}</h3>
+        <div class="avatar" aria-hidden="true">{{ words[0] | slice: 0 | upcase }}{% if words.size > 1 %}{{ words[1] | slice: 0 | upcase }}{% endif %}</div>
+        <h3>{{ d.name }}</h3>
         <div class="langs-label">Languages</div>
-        <ul>${d.languages.map(l => `<li>${esc(l)}</li>`).join("")}</ul>
-        <a class="btn btn-primary" href="${esc(d.site)}">View site →</a>
-      </div>`;
-  }).join("");
+        <ul>
+          {% for l in d.languages %}<li>{{ l }}</li>
+          {% endfor %}
+        </ul>
+        <a class="btn btn-primary" href="{{ d.site }}">View site →</a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
 
-  const grid = document.getElementById("repos");
+<section class="block" id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>Projects</h2>
+        <p>Public repositories, most recently updated first.</p>
+      </div>
+      <a class="btn btn-light" href="{{ site.github_url }}" target="_blank">All repositories →</a>
+    </div>
+    <div class="grid"
+         data-repos-api="https://api.github.com/orgs/{{ site.github_org }}/repos?per_page=100&type=public&sort=updated"
+         data-exclude='{{ site.exclude_repos | jsonify }}'
+         data-fallback="{{ site.github_url }}">
+      <p class="status">Loading repositories…</p>
+    </div>
+  </div>
+</section>
 
-  fetch(`https://api.github.com/orgs/${ORG}/repos?per_page=100&type=public&sort=updated`)
-    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(repos => {
-      repos = repos.filter(r => !r.fork && !r.archived && !EXCLUDE_REPOS.some(x => x.toLowerCase() === r.name.toLowerCase()));
-      if (!repos.length) { grid.innerHTML = '<p class="status">No public repositories yet. Check back soon.</p>'; return; }
-      grid.innerHTML = repos.map(r => `
-        <div class="card">
-          <h3><a href="${esc(r.html_url)}">${esc(r.name)}</a></h3>
-          <p>${esc(r.description || "No description provided.")}</p>
-          <div class="meta">
-            ${r.language ? `<span><i class="dot" style="background:${langColors[r.language] || "var(--accent)"}"></i>${esc(r.language)}</span>` : ""}
-            <span>★ ${r.stargazers_count}</span>
-            <span>Updated ${new Date(r.pushed_at).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}</span>
-          </div>
-        </div>`).join("");
-    })
-    .catch(() => {
-      grid.innerHTML = `<p class="status">Couldn't load repositories right now. <a href="${ghUrl}">See them on GitHub →</a></p>`;
-    });
-</script>
-</body>
-</html>
+<section class="block alt" id="resources">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>Resources</h2>
+        <p>Where to go next.</p>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.18 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.1 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <span class="tag">Services</span>
+        <h3><a href="https://www.icllc.cc/">VOIP &amp; hosting</a></h3>
+        <p>Phone numbers, IChost email hosting, and WordPress integrations.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <span class="tag">Custom work</span>
+        <h3><a href="https://www.icllc.cc/services/software" target="_blank">Custom development</a></h3>
+        <p>Need something built? We take on custom software and IT projects.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+        <span class="tag">Help</span>
+        <h3><a href="https://www.icllc.cc/support" target="_blank">Support</a></h3>
+        <p>Questions about a project or one of our services? Reach out to the team.</p>
+      </div>
+    </div>
+  </div>
+</section>

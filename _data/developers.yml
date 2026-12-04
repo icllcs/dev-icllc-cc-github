@@ -1,0 +1,10 @@
+# Developers shown in the "Our Developers" section.
+# Add one entry per person.
+
+- name: Jacob Isreal
+  site: "https://j-isreal.github.devs.icllc.cc/"
+  languages:
+    - HTML
+    - PHP
+    - JavaScript
+    - Node.js

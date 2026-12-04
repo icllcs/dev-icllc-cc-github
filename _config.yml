@@ -1,0 +1,49 @@
+# Site: https://github.devs.icllc.cc/
+# Repo: https://github.com/icllcs/dev-icllc-cc-github
+
+title: "Isreal Consulting — Developers"
+description: "Open-source projects, tools, and code from Isreal Consulting."
+logo: "https://www.icllc.cc/images/logo.png"
+brand_url: "/"
+
+# GitHub organization whose public repos are listed under Projects.
+github_org: icllcs
+github_url: "https://github.com/icllcs"
+
+# Repos to hide from the Projects list (case-insensitive).
+exclude_repos:
+  - dev-icllc-cc-github
+
+# Header navigation.
+nav:
+  - title: Developers
+    url: "/#developers"
+  - title: Projects
+    url: "/#projects"
+  - title: Resources
+    url: "/#resources"
+  - title: Main site
+    url: "https://www.icllc.cc/"
+    external: true
+  - title: GitHub
+    url: "https://github.com/icllcs"
+    external: true
+
+# Footer links.
+footer_links:
+  - title: www.icllc.cc
+    url: "https://www.icllc.cc/"
+    external: true
+  - title: GitHub
+    url: "https://github.com/icllcs"
+    external: true
+
+# Files and folders in this repo that should NOT be published.
+# Anything starting with _ or . is already skipped automatically.
+exclude:
+  - README.md
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
