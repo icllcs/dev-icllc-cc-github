@@ -14,6 +14,7 @@ github_url: "https://github.com/icllcs"
 exclude_repos:
   - dev-icllc-cc-github
   - j-isreal-devs-github-pages
+  - d-isreal-devs-github-pages
 
 # Header navigation.
 nav:
